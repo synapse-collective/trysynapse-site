@@ -255,7 +255,7 @@ sig.addEventListener('click',send);
 
 /* WebGL */
 var gl=null;try{gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'})}catch(_){}
-if(!gl)return;
+if(!gl){sig.style.display='none';return}
 function prog(id){
  var p=gl.createProgram();
  [['vs',gl.VERTEX_SHADER],[id,gl.FRAGMENT_SHADER]].forEach(function(a){
@@ -266,7 +266,7 @@ function prog(id){
  var u={};for(var i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){var q=gl.getActiveUniform(p,i).name;u[q]=gl.getUniformLocation(p,q)}
  return{p:p,u:u};
 }
-var A=prog('bg'),F=prog('fs');if(!A||!F)return;
+var A=prog('bg'),F=prog('fs');if(!A||!F){sig.style.display='none';return}
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
 gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
